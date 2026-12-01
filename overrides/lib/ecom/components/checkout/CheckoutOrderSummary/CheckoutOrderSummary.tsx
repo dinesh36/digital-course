@@ -37,9 +37,9 @@ export function CheckoutOrderSummary() {
   );
 
   const renderTaxSection = () => (
-    cartTax.appliedTaxes.map((tax, idx) => (
-      <div key={tax.label ?? `tax-${idx}`} className={styles.taxRow}>
-        <span className={styles.rowLabel}>{tax.label}</span>
+    cartTax.appliedTaxes.map((tax) => (
+      <div key={tax.key} className={styles.taxRow}>
+        <span className={styles.rowLabel}>{cartTax.included ? `${tax.label} (included)` : tax.label}</span>
         <span className={styles.rowValue}>{getDisplayPrice(tax.value ?? 0)}</span>
       </div>
     ))
