@@ -2,6 +2,7 @@ export * from '@/ecom-base/constants/constant';
 
 export const BRAND_NAME = 'Digital Courses';
 export const PRODUCTS_PATH = 'courses';
+export const PRODUCT_DETAILS_PATH = 'courses';
 export const PRODUCTS_LABEL = 'Courses';
 export const PURCHASED_BUTTON_LABEL = 'Enrolled';
 export const DEFAULT_AFTER_LOGIN_ROUTE = '/account/dashboard';
