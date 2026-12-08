@@ -14,7 +14,7 @@ const repos = [
   },
   {
     name: 'serverless-ecom-nextjs',
-    repo: 'https://github.com/dinesh36/serverless-ecom-nextjs.git',
+    repo: 'git@github.com:dinesh36/serverless-ecom-nextjs.git',
     folder: 'ecom',
   },
 ];
