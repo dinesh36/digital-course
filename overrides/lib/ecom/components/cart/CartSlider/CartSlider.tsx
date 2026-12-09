@@ -46,7 +46,7 @@ export default function CartSlider() {
     <Slider
       isOpen={shouldOpen}
       position="right"
-      width="26.25rem"
+      width="min(26.25rem, 100vw)"
       onClose={onCloseCartSlider}
       title={renderCartSliderTitle()}
     >
