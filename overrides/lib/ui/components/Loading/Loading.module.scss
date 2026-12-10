@@ -1,0 +1,74 @@
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-4);
+  width: 100%;
+}
+
+.spinner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--size-10) + var(--size-4));
+  height: calc(var(--size-10) + var(--size-4));
+  border-radius: 50%;
+
+  // The faint track the ring runs on
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 3px solid rgba(91, 43, 238, 0.12);
+  }
+
+  // The ring: a bright arc that fades out behind it
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 3px;
+    background: conic-gradient(from 0deg, rgba(91, 43, 238, 0) 0%, var(--primary-color) 85%, #a78bfa 100%);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: spin 1s linear infinite;
+  }
+}
+
+.logo {
+  width: 52%;
+  height: 52%;
+  border-radius: var(--size-2);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  animation: breathe 1.6s ease-in-out infinite;
+}
+
+.message {
+  margin: 0;
+  color: var(--muted-text-color);
+  font-size: var(--font-size-3);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner::before,
+  .logo {
+    animation: none;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(0.92); opacity: 0.85; }
+  50% { transform: scale(1.05); opacity: 1; }
+}

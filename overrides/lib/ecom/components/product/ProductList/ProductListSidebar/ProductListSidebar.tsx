@@ -6,7 +6,7 @@ import styles from './ProductListSidebar.module.scss';
 import {
   CategoryCheckboxFilter,
 } from '@/ecom/components/product/ProductList/ProductListSidebar/CategoryCheckboxFilter/CategoryCheckboxFilter';
-import { FILTER_CATEGORIES_QUERY_PARAM } from '@/ecom/constants';
+import { FILTER_CATEGORIES_QUERY_PARAM, FILTER_GROUP_CATEGORIES_QUERY_PARAM } from '@/ecom/constants';
 import { Button, Typography } from '@/ui/components';
 import { FilterIcon } from '@/ui/icons';
 import { Slider } from '@/ui/layout';
@@ -19,13 +19,16 @@ export default function ProductListSidebar({ isSliderOpen, setSliderOpen }: {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const hasActiveFilters = !!searchParams?.get(FILTER_CATEGORIES_QUERY_PARAM);
+    const hasActiveFilters = Boolean(
+        searchParams?.get(FILTER_CATEGORIES_QUERY_PARAM)
+        || searchParams?.get(FILTER_GROUP_CATEGORIES_QUERY_PARAM),);
 
   const handleClearClick = () => {
     const nextSearchParams = new URLSearchParams(searchParams?.toString() || '');
     nextSearchParams.delete('page');
     nextSearchParams.delete(FILTER_CATEGORIES_QUERY_PARAM);
 
+    nextSearchParams.delete(FILTER_GROUP_CATEGORIES_QUERY_PARAM);
     const nextUrl = nextSearchParams.toString()
       ? `${pathname}?${nextSearchParams.toString()}`
       : pathname || getProductListPath();
@@ -57,9 +60,9 @@ export default function ProductListSidebar({ isSliderOpen, setSliderOpen }: {
 
   const renderFilterSections = () => (
     <div className={styles.filterSections}>
-      <CategoryCheckboxFilter categoryName="Levels" title="Levels" />
-      <div className={styles.divider} />
       <CategoryCheckboxFilter categoryName="Courses Group" title="Courses Group" />
+      <div className={styles.divider} />
+      <CategoryCheckboxFilter categoryName="Level" title="Levels" />
     </div>
   );
 
