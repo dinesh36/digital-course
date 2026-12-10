@@ -2,7 +2,7 @@ import BlogDetail from '@/ecom/pages/blogs/BlogDetail/BlogDetail';
 import FullScreenMarker from '@/ecom/components/layout/FullScreenMarker';
 import StaticPageSeo from '@/ecom/components/PageSeo/StaticPageSeo';
 import { getBlogPost } from '@/ecom/services/blog/blog.service';
-import { getBlogSeoContent } from '@/ecom/store/layout/layout-thunk';
+import { getBlogSeoContent } from '@/ecom/ssr-utils/seo-metadata';
 import { getAllBlogUrlKeys } from '@/ecom/ssr-utils/static-data';
 import { Breadcrumb } from '@/ecom/components/layout';
 
