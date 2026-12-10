@@ -1,0 +1,63 @@
+// The alerts (react-toastify) in the store's look: a soft card with a round icon and a gentle shadow
+.Toastify__toast {
+  --toastify-color-success: #3f8f6b;
+  --toastify-color-error: #b3443f;
+  --toastify-icon-color-success: #3f8f6b;
+  --toastify-icon-color-error: #b3443f;
+  --toastify-text-color-light: var(--primary-dark-color);
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  padding: var(--size-4) var(--size-4) var(--size-4) var(--size-5);
+  font-size: var(--font-size-2);
+  font-weight: 500;
+  line-height: 1.45;
+  border-radius: var(--size-4);
+  border: 1px solid #94cfae;
+  box-shadow: 0 10px 30px rgba(73, 39, 56, 0.14);
+
+  .Toastify__toast-body {
+    align-items: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  .Toastify__toast-icon {
+    width: var(--size-8);
+    height: var(--size-8);
+    margin-inline-end: var(--size-3);
+    padding: var(--size-2);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(73, 39, 56, 0.12);
+  }
+}
+
+.Toastify__toast.Toastify__toast--success {
+  border-color: #8cc9a6;
+  background: linear-gradient(135deg, #d8f1e3 0%, #a9dcc0 100%);
+  color: #1f5a3f;
+}
+
+.Toastify__toast.Toastify__toast--error {
+  border-color: #f0b9b5;
+  background: linear-gradient(135deg, #fff3f2 0%, #f9d6d3 100%);
+  color: #8a2f2a;
+}
+
+.Toastify__close-button {
+  align-self: center;
+  color: var(--primary-dark-color);
+  opacity: 0.45;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+// The time bar at the bottom (and its track) is only not shown: it still runs, because react-toastify closes the alert when its
+// animation ends (`display: none` would stop the animation, and the alert would never close)
+.Toastify__progress-bar,
+.Toastify__progress-bar--bg {
+  opacity: 0 !important;
+}

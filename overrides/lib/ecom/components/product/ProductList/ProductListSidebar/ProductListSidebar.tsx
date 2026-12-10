@@ -60,9 +60,9 @@ export default function ProductListSidebar({ isSliderOpen, setSliderOpen }: {
 
   const renderFilterSections = () => (
     <div className={styles.filterSections}>
-        <CategoryCheckboxFilter categoryName="Level" title="Levels" />
-      <div className={styles.divider} />
       <CategoryCheckboxFilter categoryName="Courses Group" title="Courses Group" />
+      <div className={styles.divider} />
+      <CategoryCheckboxFilter categoryName="Level" title="Levels" />
     </div>
   );
 

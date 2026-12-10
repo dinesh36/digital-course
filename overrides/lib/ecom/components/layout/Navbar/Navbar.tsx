@@ -13,7 +13,7 @@ import { openAuthModal, openCartSlider } from '@/ecom/store/layout/layout-slice'
 import { useAppDispatch, useAppSelector } from '@/ecom/store/hooks';
 import { AuthModal } from '@/ecom/components/auth';
 import { AnnouncementHeader, useCartDisplayCount } from '@/ecom/components/layout';
-import { CartIcon, HeartIcon, UserIcon } from '@/ui/icons';
+import { CartIcon, UserIcon } from '@/ui/icons';
 import CartSlider from '@/ecom/components/cart/CartSlider/CartSlider';
 import { useIsMobile } from '@/ecom/utils';
 
@@ -25,12 +25,10 @@ export function Navbar({ checkSession = false }: { checkSession?: boolean }) {
   const pathname = usePathname();
   const isMobile = useIsMobile();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const headerMenuItems = (useAppSelector((state) => state.layout.menus.headerMenu) || [])
-    .filter((item) => item.link?.replace(/\/+$/, '') !== '/blogs');
+  const headerMenuItems = useAppSelector((state) => state.layout.menus.headerMenu) || [];
   const { isUserLoggedIn, user, isSessionChecked } = useAppSelector((state) => state.auth);
   const isCheckingSession = checkSession && !isSessionChecked;
   const { cartItemsCount, displayCount } = useCartDisplayCount();
-  const wishlistCount = useAppSelector((state) => state.wishlist.productIds.length);
   const userFirstName = user?.firstName?.trim() || 'Account';
 
   const handleCartClick = () => {
@@ -55,21 +53,6 @@ export function Navbar({ checkSession = false }: { checkSession?: boolean }) {
   const isActiveLink = (linkPath: string) => (
     pathname === linkPath
     || (linkPath !== '/' && pathname?.startsWith(`${linkPath}/`))
-  );
-
-  const renderWishlistIcon = () => (
-    <Button
-      type="button"
-      aria-label="Wishlist"
-      variant="clear"
-      onClick={() => router.push('/wishlist')}
-      className={styles.cartIconWrapper}
-    >
-      <HeartIcon />
-      {wishlistCount > 0 && (
-        <span className={styles.cartBadge}>{wishlistCount > 9 ? '9+' : wishlistCount}</span>
-      )}
-    </Button>
   );
 
   const renderCartIcon = () => (
@@ -178,7 +161,6 @@ export function Navbar({ checkSession = false }: { checkSession?: boolean }) {
               <div className={styles.linksGroup}>{renderLinks(styles.navLink)}</div>
               {renderAuthActions()}
             </div>
-            {renderWishlistIcon()}
             {renderCartIcon()}
             {renderMobileToggle()}
           </div>
