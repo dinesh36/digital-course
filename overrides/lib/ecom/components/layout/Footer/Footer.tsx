@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import { usePathname } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import styles from './Footer.module.scss';
 import { useAppSelector } from '@/ecom/store/hooks';
@@ -26,7 +25,6 @@ export const iconMap = {
 };
 
 export function Footer() {
-  const pathname = usePathname();
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const { footerMenu, socialLinks, policyLinks } = useAppSelector(
     (state) => state.layout.menus,
@@ -150,10 +148,6 @@ export function Footer() {
       </div>
     </div>
   );
-
-  if (pathname?.replace(/\/+$/, '') === '/checkout/success') {
-    return null;
-  }
 
   return (
     <footer className={styles.sparkleFooter}>

@@ -50,7 +50,6 @@ export function Navbar({ checkSession = false }: { checkSession?: boolean }) {
     }
   };
 
-  const isCheckoutSuccess = pathname?.replace(/\/+$/, '') === '/checkout/success';
   const isActiveLink = (linkPath: string) => (
     pathname === linkPath
     || (linkPath !== '/' && pathname?.startsWith(`${linkPath}/`))
@@ -154,23 +153,19 @@ export function Navbar({ checkSession = false }: { checkSession?: boolean }) {
       </div>
       <nav className={styles.navbar} aria-label="Primary">
         <div className={styles.container}>
-          <div className={`${styles.headerRow} ${isCheckoutSuccess ? styles.centeredLogoRow : ''}`}>
+          <div className={styles.headerRow}>
             {renderLogo()}
-            {!isCheckoutSuccess && (
-              <>
-                {renderDesktopSearch()}
-                {renderMobileSearch()}
-                <div className={styles.desktopNav}>
-                  <div className={styles.linksGroup}>{renderLinks(styles.navLink)}</div>
-                  {renderAuthActions()}
-                </div>
-                {renderCartIcon()}
-                {renderMobileToggle()}
-              </>
-            )}
+            {renderDesktopSearch()}
+            {renderMobileSearch()}
+            <div className={styles.desktopNav}>
+              <div className={styles.linksGroup}>{renderLinks(styles.navLink)}</div>
+              {renderAuthActions()}
+            </div>
+            {renderCartIcon()}
+            {renderMobileToggle()}
           </div>
         </div>
-        {!isCheckoutSuccess && renderMobileMenu()}
+        {renderMobileMenu()}
         <AuthModal />
       </nav>
       <CartSlider />
