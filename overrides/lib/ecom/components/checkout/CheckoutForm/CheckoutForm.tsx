@@ -44,7 +44,7 @@ export function CheckoutForm({ form }: CheckoutFormProps) {
           <h1 className={styles.checkoutTitle}>Complete Your Purchase</h1>
           <AppForm
             form={form}
-            onSubmit={form.handleSubmit(submit)}
+            onSubmit={form.handleSubmit((address) => submit(address))}
             className={styles.checkoutForm}
           >
             <section className={styles.checkoutSection}>

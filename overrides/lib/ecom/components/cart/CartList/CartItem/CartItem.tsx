@@ -14,15 +14,24 @@ import { TrashIcon } from '@/ui/icons';
 import OutOfStockBadge from '@/ecom/components/product/OutOfStockBadge/OutOfStockBadge';
 import { findCategoryChildrenByName } from '@/ecom/utils/categoryUtils';
 import { getProductPath } from '@/ecom/utils/pathUtils';
+import type { ProductImage } from '@/ecom/types/product';
 
-interface Props { item: CartItemType; forceMobileView?: boolean }
+// `onEditItem` is the edit pencil of the store's cart (a product with options): a course has no options, so it is not used here
+interface Props {
+  item: CartItemType;
+  forceMobileView?: boolean;
+  // eslint-disable-next-line react/no-unused-prop-types
+  onEditItem?: (item: CartItemType) => void;
+  // The picture to show instead of the product's
+  image?: ProductImage;
+}
 
-export function CartItem({ item, forceMobileView }: Props) {
+export function CartItem({ item, forceMobileView, image: imageOverride }: Props) {
   const dispatch = useAppDispatch();
   const isMobile = forceMobileView || useIsMobile();
   const isCompactView = isMobile || forceMobileView;
   const href = getProductPath(item.product.urlKey);
-  const image = getProductImage(item);
+  const image = imageOverride ?? getProductImage(item);
   const categories = item.product.categories || [];
   const allCategories = useAppSelector((state) => state.layout.categories);
 
@@ -50,7 +59,7 @@ export function CartItem({ item, forceMobileView }: Props) {
   const renderImage = () => (
     <div className={styles.imageWrapper}>
       <Link href={href}>
-        <Image src={image.url} alt={image.alt} />
+        {image && <Image src={image.url} alt={image.alt} />}
       </Link>
     </div>
   );

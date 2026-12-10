@@ -10,10 +10,15 @@ interface ProductReviewProps {
   product: Product;
   showForm?: boolean;
   onToggleForm?: () => void;
+  // The rating and number of reviews changed (a review was added): the page shows them too
+  onSummaryChange?: (summary: { averageRating: number, totalReviews: number }) => void;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function ProductReview({ product, showForm, onToggleForm }: ProductReviewProps) {
+export function ProductReview({
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  product, showForm, onToggleForm, onSummaryChange,
+}: ProductReviewProps) {
   const [showReviewForm, setShowReviewForm] = useState(false);
 
   // The rating and the number of reviews of the product; they change when a review is added.
@@ -41,7 +46,9 @@ export function ProductReview({ product, showForm, onToggleForm }: ProductReview
   // The list loads itself again (once) and reports the new rating. The first review is the whole rating, so it is shown now.
   const onReviewSubmitted = ({ rating }: { rating: number }) => {
     setShowReviewForm(false);
-    setSummary((prev) => (prev.totalReviews ? prev : { averageRating: rating, totalReviews: 1 }));
+    const next = summary.totalReviews ? summary : { averageRating: rating, totalReviews: 1 };
+    setSummary(next);
+    onSummaryChange?.(next);
     setRefreshKey((prev) => prev + 1);
     scrollPending.current = true;
     setTimeout(scrollToSection, 0);
@@ -50,6 +57,7 @@ export function ProductReview({ product, showForm, onToggleForm }: ProductReview
   // Once the list has loaded the block has its final height: go to its top again.
   const onReviewsLoaded = (freshSummary: { averageRating: number, totalReviews: number }) => {
     setSummary(freshSummary);
+    onSummaryChange?.(freshSummary);
     if (scrollPending.current) {
       scrollPending.current = false;
       scrollToSection();

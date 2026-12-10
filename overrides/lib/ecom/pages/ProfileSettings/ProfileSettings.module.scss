@@ -1,7 +1,9 @@
 $breakpoint-tablet: 920px;
 
+// `width: 100%`: the page sits in a grid cell of the account layout, where `margin: auto` alone would shrink it to its content
 .container {
   display: flex;
+  width: 100%;
   gap: var(--size-6);
   max-width: 1200px;
   margin: auto;
@@ -12,6 +14,7 @@ $breakpoint-tablet: 920px;
 }
 
 .backButtonContainer {
+  width: 100%;
   max-width: 1200px;
   margin: auto;
   padding-top: var(--size-4);

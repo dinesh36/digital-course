@@ -1,4 +1,8 @@
 .breadcrumb {
+  // Always at the far left of the page, in line with the header: it leaves the centred page container
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  box-sizing: border-box;
   font-size: var(--size-4);
   color: var(--gray-color);
   padding: var(--size-3) var(--app-padding);

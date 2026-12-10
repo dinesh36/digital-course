@@ -37,7 +37,9 @@
     ]
   },
   "exclude": [
-    "node_modules"
+    "node_modules",
+    // The store's own checkout (overrides/lib/ecom/components/checkout/CheckoutForm) takes the place of this file: nothing imports it
+    "lib/ecom/components/checkout/CheckoutForm/CheckoutFormContainer.tsx"
   ],
   "include": [
     "**/*.ts",
