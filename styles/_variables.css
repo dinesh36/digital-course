@@ -118,6 +118,7 @@
   /* Search Results Panel Top Offsets */
   --header-height: 64px;
   --announcement-header-height: 34px;
+  --announcement-scroll-duration: 30s;
   --top-header-height: var(--header-height);
   --main-background: rgb(249, 249, 251)
 }
