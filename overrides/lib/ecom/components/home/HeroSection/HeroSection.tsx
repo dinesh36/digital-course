@@ -27,7 +27,7 @@ function HeroSection() {
       {' '}
       <span className={styles.titleGradient}>Limitless.</span>
       <br />
-      Grow Endlessly...
+      Grow Endlessly.
     </h1>
   );
 
