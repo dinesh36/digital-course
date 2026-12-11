@@ -7,12 +7,14 @@ import { getCartItemDisplayPrice, getDisplayPrice } from '@/ecom/utils/price';
 import styles from './CheckoutOrderSummary.module.scss';
 import { Typography } from '@/ui/components';
 import { getProductListPath } from '@/ecom/utils/pathUtils';
+import { ApplyCoupon } from '@/ecom/components/cart';
 
 export function CheckoutOrderSummary() {
   const {
     cartItems, subtotal, discount, tax: cartTax, total,
   } = useAppSelector((state) => state.cart);
 
+  const hasSubtotalToShow = subtotal !== total;
   const finalAmount = total;
   const formattedFinal = getDisplayPrice(finalAmount);
 
@@ -39,7 +41,7 @@ export function CheckoutOrderSummary() {
   const renderTaxSection = () => (
     cartTax.appliedTaxes.map((tax) => (
       <div key={tax.key} className={styles.taxRow}>
-        <span className={styles.rowLabel}>{cartTax.included ? `${tax.label} (included)` : tax.label}</span>
+        <span className={styles.rowLabel}>{tax.label}</span>
         <span className={styles.rowValue}>{getDisplayPrice(tax.value ?? 0)}</span>
       </div>
     ))
@@ -56,11 +58,15 @@ export function CheckoutOrderSummary() {
         ))}
       </div>
 
-      <div className={styles.subtotalRow}>
-        <span className={styles.rowLabel}>Subtotal</span>
-        <span className={styles.rowValue}>{getDisplayPrice(subtotal)}</span>
-      </div>
-      {cartTax.appliedTaxes.length > 0 && (renderTaxSection())}
+      {/* The subtotal is shown only when the total differs from it (a discount, or a tax added on top) */}
+      {hasSubtotalToShow && (
+        <div className={styles.subtotalRow}>
+          <span className={styles.rowLabel}>Subtotal</span>
+          <span className={styles.rowValue}>{getDisplayPrice(subtotal)}</span>
+        </div>
+      )}
+      {/* A tax that is already in the prices is not shown: the total is what the customer pays */}
+      {!cartTax.included && cartTax.appliedTaxes.length > 0 && renderTaxSection()}
       {renderDiscountSection()}
     </>
   );
@@ -100,6 +106,7 @@ export function CheckoutOrderSummary() {
       <div className={styles.orderSummaryCard}>
         <Typography variant="h2" className={styles.title}>Order Summary</Typography>
         <div className={styles.itemsSection}>{cartItems.length === 0 ? renderEmptyCartSection() : renderCartSection()}</div>
+        {cartItems.length > 0 && <div className={styles.coupon}><ApplyCoupon /></div>}
         <div className={styles.totalRow}>
           <span className={styles.totalLabel}>Total</span>
           <span className={styles.totalAmount}>{formattedFinal}</span>

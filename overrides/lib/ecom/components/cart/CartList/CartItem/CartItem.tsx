@@ -114,7 +114,7 @@ export function CartItem({ item, forceMobileView, image: imageOverride }: Props)
       <div className="w-[100%]">
         <div className={styles.titlePriceRow}>
           {renderCompactNameAndTrash()}
-          <ProductPrice cartItem={item} className={styles.priceBlock} showRegularPrice={false} />
+          <ProductPrice cartItem={item} className={styles.priceBlock} />
         </div>
       </div>
     </div>

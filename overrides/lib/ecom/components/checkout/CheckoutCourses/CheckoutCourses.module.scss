@@ -41,10 +41,24 @@
         color: var(--muted-text-color);
       }
 
+      .priceRow {
+        display: flex;
+        align-items: baseline;
+        gap: var(--size-3);
+        margin: 0;
+      }
+
       .coursePrice {
         font-size: var(--font-size-4);
         font-weight: 700;
         color: var(--primary-color);
+      }
+
+      // The regular price, struck through, next to the price that is charged
+      .regularPrice {
+        font-size: var(--font-size-2);
+        color: var(--muted-text-color);
+        text-decoration: line-through;
       }
     }
   }

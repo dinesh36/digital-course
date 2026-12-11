@@ -2,7 +2,7 @@ import React from 'react';
 import { getCourseDetails } from '@/ecom/utils/product-utils/courseDetails';
 import { getProductImagePath } from '@/ecom/utils/product-utils/productImage';
 import { useAppSelector } from '@/ecom/store/hooks';
-import { getCartItemDisplayPrice } from '@/ecom/utils/price';
+import { getCartItemDisplayPrice, getCartItemRegularPrice } from '@/ecom/utils/price';
 import styles from './CheckoutCourses.module.scss';
 
 export function CheckoutCourses() {
@@ -25,7 +25,12 @@ export function CheckoutCourses() {
                 <p className={styles.courseInstructor}>
                   {`by ${getCourseDetails(item.product).author}`}
                 </p>
-                <p className={styles.coursePrice}>{getCartItemDisplayPrice(item)}</p>
+                <p className={styles.priceRow}>
+                  <span className={styles.coursePrice}>{getCartItemDisplayPrice(item)}</span>
+                  {getCartItemRegularPrice(item) && (
+                    <span className={styles.regularPrice}>{getCartItemRegularPrice(item)}</span>
+                  )}
+                </p>
               </div>
             </div>
 

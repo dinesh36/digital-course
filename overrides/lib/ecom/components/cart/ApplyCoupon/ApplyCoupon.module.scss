@@ -19,6 +19,15 @@
       min-height: var(--size-13);
       border-bottom-right-radius: 0;
       border-top-right-radius: 0;
+
+      // No outline ring on focus: only the border changes color. The text field sets its ring with !important, so this must too.
+      &:focus,
+      &:focus-visible {
+        outline: none !important;
+        outline-offset: 0 !important;
+        box-shadow: none;
+        border-color: var(--primary-color);
+      }
     }
 
     .applyButton {
@@ -29,6 +38,13 @@
       &::after {
         content: none;
         display: none;
+      }
+
+      // The button is joined to the input, so it does not lift on hover or press like other buttons
+      &:hover:not(:disabled),
+      &:active:not(:disabled) {
+        transform: none !important;
+        box-shadow: none !important;
       }
     }
   }

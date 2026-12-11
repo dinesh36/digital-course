@@ -15,6 +15,15 @@
     font-weight: 700;
   }
 
+  // The coupon box sits between the items and the total; its own top margin is dropped so the card's spacing stays even
+  .coupon {
+    margin-bottom: var(--size-4);
+
+    > div {
+      margin-top: 0;
+    }
+  }
+
   .itemsSection {
     display: flex;
     flex-direction: column;
