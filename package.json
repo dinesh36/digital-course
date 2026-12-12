@@ -3,9 +3,11 @@
   "version": "0.101.24",
   "private": true,
   "scripts": {
-    "dev": "npm --prefix lib/ecom run app:dev --",
+    "dev": "npm --prefix lib/ecom run app:dev -- -p 3100",
     "build": "npm --prefix lib/ecom run app:build --",
     "start": "npm --prefix lib/ecom run app:start --",
+    "test:integration": "TEST_BASE_URL=http://localhost:3100 npm --prefix lib/ecom run test:integration --",
+    "test:integration:ui": "TEST_BASE_URL=http://localhost:3100 npm --prefix lib/ecom run test:integration:ui --",
     "preview:static": "npm --prefix lib/ecom run app:preview:static --",
     "deploy:s3": "npm --prefix lib/ecom run app:deploy:s3 --",
     "deploy:s3:list": "npm --prefix lib/ecom run app:deploy:s3:list --",

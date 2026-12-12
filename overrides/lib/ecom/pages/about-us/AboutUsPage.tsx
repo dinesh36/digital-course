@@ -89,7 +89,7 @@ const commitmentItems: CommitmentItem[] = [
   },
   {
     id: 'updated-content',
-    title: '2026 Updated',
+    title: '2027 Updated',
     description: 'Core learning resources are refreshed regularly to match modern tooling, frameworks, and practices.',
     Icon: RefreshCw,
   },
