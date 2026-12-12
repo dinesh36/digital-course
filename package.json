@@ -6,6 +6,7 @@
     "dev": "npm --prefix lib/ecom run app:dev --",
     "build": "npm --prefix lib/ecom run app:build --",
     "start": "npm --prefix lib/ecom run app:start --",
+    "test:integration": "npm --prefix lib/ecom run test:integration --",
     "preview:static": "npm --prefix lib/ecom run app:preview:static --",
     "deploy:s3": "npm --prefix lib/ecom run app:deploy:s3 --",
     "deploy:s3:list": "npm --prefix lib/ecom run app:deploy:s3:list --",
