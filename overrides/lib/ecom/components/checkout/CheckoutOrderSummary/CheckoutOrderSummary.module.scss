@@ -15,9 +15,9 @@
     font-weight: 700;
   }
 
-  // The coupon box sits between the items and the total; its own top margin is dropped so the card's spacing stays even
+  // The coupon box sits under the total; its own top margin is dropped so the card's spacing stays even
   .coupon {
-    margin-bottom: var(--size-4);
+    margin-bottom: var(--size-6);
 
     > div {
       margin-top: 0;
@@ -106,7 +106,7 @@
     justify-content: space-between;
     align-items: center;
     font-weight: 700;
-    margin-bottom: var(--size-6);
+    margin-bottom: var(--size-4);
 
     .totalLabel {
       color: var(--heading-text-color);

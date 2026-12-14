@@ -106,11 +106,11 @@ export function CheckoutOrderSummary() {
       <div className={styles.orderSummaryCard}>
         <Typography variant="h2" className={styles.title}>Order Summary</Typography>
         <div className={styles.itemsSection}>{cartItems.length === 0 ? renderEmptyCartSection() : renderCartSection()}</div>
-        {cartItems.length > 0 && <div className={styles.coupon}><ApplyCoupon /></div>}
         <div className={styles.totalRow}>
           <span className={styles.totalLabel}>Total</span>
           <span className={styles.totalAmount}>{formattedFinal}</span>
         </div>
+        {cartItems.length > 0 && <div className={styles.coupon}><ApplyCoupon /></div>}
         {renderBenefits()}
         {renderDeliveryInfo()}
       </div>
