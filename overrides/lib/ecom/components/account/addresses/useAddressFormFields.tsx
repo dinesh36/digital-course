@@ -1,8 +1,14 @@
 import React from 'react';
 import { useAppSelector } from '@/ecom/store/hooks';
 import { CheckboxField, DropDown, TextField } from '@/ui/form';
+import { EMAIL_REGEX, PINCODE_REGEX } from '@/ecom/utils';
 
-const useAddressFormFields = () => {
+type UseAddressFormFieldsOptions = {
+  // A guest has no account to take the email from: the form asks for it, as its first field
+  includeEmail?: boolean;
+};
+
+const useAddressFormFields = ({ includeEmail = false }: UseAddressFormFieldsOptions = {}) => {
   const isLoggedIn = useAppSelector((state) => state.auth.isUserLoggedIn);
   const stateOptions = useAppSelector((state) => state.address.stateOptions);
 
@@ -20,13 +26,20 @@ const useAddressFormFields = () => {
     );
 
     const base = [
+      ...(includeEmail ? [{
+        ...createField('email', 'Email Address', 'Email Address', {
+          required: 'Enter your email address.',
+          pattern: { value: EMAIL_REGEX, message: 'Enter a valid email address.' },
+        }),
+        type: 'email',
+      }] : []),
       createField('firstName', 'First Name', 'First Name', { required: 'First Name is required.' }),
       createField('lastName', 'Last Name', 'Last Name', { required: 'Last Name is required.' }),
       createField('phone', 'Phone Number (optional)', 'Phone Number'),
       createField('addressLine1', 'Address', 'Address', { required: 'Enter your address.' }),
       createField('zip', 'Pincode', 'Pincode', {
         required: 'Enter your Pin code.',
-        pattern: { value: /^\d{6}$/, message: 'Enter a 6 digit Pin code.' },
+        pattern: { value: PINCODE_REGEX, message: 'Enter a 6 digit Pin code.' },
       }),
       {
         name: 'state',
@@ -56,7 +69,7 @@ const useAddressFormFields = () => {
     }));
 
     return isLoggedIn ? base : base.filter((f) => f.name !== 'isDefaultBilling');
-  }, [stateOptions, isLoggedIn]);
+  }, [stateOptions, isLoggedIn, includeEmail]);
 
   return fields;
 };

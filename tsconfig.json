@@ -39,7 +39,10 @@
   "exclude": [
     "node_modules",
     // The store's own checkout (overrides/lib/ecom/components/checkout/CheckoutForm) takes the place of this file: nothing imports it
-    "lib/ecom/components/checkout/CheckoutForm/CheckoutFormContainer.tsx"
+    "lib/ecom/components/checkout/CheckoutForm/CheckoutFormContainer.tsx",
+    // The integration tests (Playwright compiles them itself); the app build does not need to check them
+    "e2e",
+    "lib/ecom/e2e"
   ],
   "include": [
     "**/*.ts",
