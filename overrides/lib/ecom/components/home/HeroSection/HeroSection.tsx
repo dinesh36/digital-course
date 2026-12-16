@@ -92,7 +92,7 @@ function HeroSection() {
     <div className={styles.heroImage}>
       <div className={styles.gradientFrame} />
       <div className={styles.imageWrapper}>
-        <img src="/assets/images/courses/hero-bg.png" alt="Abstract learning and growth concept" />
+        <img src="/assets/images/courses/hero-bg.webp" alt="Abstract learning and growth concept" />
         {renderTopRatedCard()}
         {renderActiveLearnersCard()}
       </div>
