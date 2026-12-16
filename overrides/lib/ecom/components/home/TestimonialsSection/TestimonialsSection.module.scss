@@ -120,7 +120,13 @@
     }
   }
   @media (max-width: $breakpoint-mobile) {
+    padding: var(--size-10) 0;
+
     .container {
+      .sectionHeader {
+        margin-bottom: var(--size-6);
+      }
+
       .testimonialsGrid {
         grid-template-columns: 1fr;
       }

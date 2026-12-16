@@ -110,8 +110,14 @@ $breakpoint-tablet: 1024px;
   }
 
   @media (max-width: $breakpoint-mobile) {
+    padding: var(--size-10) 0;
+
     .categoriesContainer {
+      padding: 0 var(--size-4);
+
       .topBar {
+        margin-bottom: var(--size-6);
+
         .desktopViewAllBtn {
           display: none;
         }

@@ -2,6 +2,10 @@
   width: 100%;
   padding: 96px 0;
 
+  @media (max-width: 640px) {
+    padding: var(--size-10) 0;
+  }
+
   .container {
     width: 100%;
     max-width: calc(var(--size-17) * 20);
@@ -14,6 +18,10 @@
       border-radius: var(--size-12);
       padding: var(--size-10);
       text-align: center;
+
+      @media (max-width: 640px) {
+        padding: var(--size-8) var(--size-6);
+      }
       background: linear-gradient(135deg, rgba(240, 235, 255, 0.9), rgba(235, 240, 245, 0.9));
       border: 1px solid rgba(91, 43, 238, 0.2);
       box-shadow: 0 var(--size-5) var(--size-15) rgba(0, 0, 0, 0.08);

@@ -12,6 +12,7 @@
   padding-right: var(--size-10);
 
   @media (max-width: $max-mobile-width) {
+    padding-top: var(--size-8);
     padding-left: 0;
     padding-right: 0;
   }
