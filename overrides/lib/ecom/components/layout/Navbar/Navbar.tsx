@@ -11,10 +11,10 @@ import styles from './Navbar.module.scss';
 import { SearchInputBox } from '@/ecom/components/SearchInputBox/SearchInputBox';
 import { openAuthModal, openCartSlider } from '@/ecom/store/layout/layout-slice';
 import { useAppDispatch, useAppSelector } from '@/ecom/store/hooks';
-import { AuthModal } from '@/ecom/components/auth';
+import { LazyAuthModal } from '@/ecom/components/auth/AuthModal/LazyAuthModal';
 import { AnnouncementHeader, useCartDisplayCount } from '@/ecom/components/layout';
 import { CartIcon, UserIcon } from '@/ui/icons';
-import CartSlider from '@/ecom/components/cart/CartSlider/CartSlider';
+import { LazyCartSlider } from '@/ecom/components/cart/CartSlider/LazyCartSlider';
 import { useIsMobile } from '@/ecom/utils';
 
 // `checkSession`: on a built page the browser does not know yet whether a customer is signed in, so a placeholder takes
@@ -166,9 +166,9 @@ export function Navbar({ checkSession = false }: { checkSession?: boolean }) {
           </div>
         </div>
         {renderMobileMenu()}
-        <AuthModal />
+        <LazyAuthModal />
       </nav>
-      <CartSlider />
+      <LazyCartSlider />
     </>
   );
 }
