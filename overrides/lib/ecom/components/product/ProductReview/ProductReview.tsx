@@ -2,11 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import styles from './ProductReview.module.scss';
 import { Button, Typography, VisibleOnScroll } from '@/ui/components';
 import { Product } from '@/ecom/types/product';
-import { ProductReviewForm, ProductReviewList, ProductStarRating } from '@/ecom/components/product';
+import { ProductStarRating } from '@/ecom/components/product/ProductStarRating/ProductStarRating';
+import { ProductReviewForm } from '@/ecom/components/product/ProductReview/ProductReviewForm/ProductReviewForm';
+import { ProductReviewList } from '@/ecom/components/product/ProductReview/ProductReviewList/ProductReviewList';
 import { EditIcon } from '@/ui/icons';
 import StarredChatIcon from '@/ui/icons/StarredChatIcon';
 
-interface ProductReviewProps {
+export interface ProductReviewProps {
   product: Product;
   showForm?: boolean;
   onToggleForm?: () => void;

@@ -10,13 +10,13 @@ import { fetchProductByUrlKey } from '@/ecom/store/product/product-details-thunk
 import { setProductData } from '@/ecom/store/product/product-details-slice';
 import type { Product } from '@/ecom/types/product';
 import { ApiState } from '@/ecom/types/common';
-import { Loading, VisibleOnScroll } from '@/ui/components';
+import { Loading } from '@/ui/components';
 import PreviewCard from '@/ecom/components/course/PreviewCard/PreviewCard';
 import CourseInfo from '@/ecom/components/course/CourseInfo/CourseInfo';
 import AboutDocumentSection from '@/ecom/components/course/AboutDocumentSection/AboutDocumentSection';
 import DocumentStructureSection from '@/ecom/components/course/DocumentStructureSection/DocumentStructureSection';
-import { RelatedProduct } from '@/ecom/components/product';
-import { ProductReview } from '@/ecom/components/product/ProductReview/ProductReview';
+import { LazyRelatedProduct } from '@/ecom/components/product/RelatedProduct/LazyRelatedProduct';
+import { LazyProductReview } from '@/ecom/components/product/ProductReview/LazyProductReview';
 
 // `initialProduct` is the product the page was built with (`next build`): it is in the HTML. The customer's own data
 // (`isPurchased`) is not in it, so a signed-in customer's browser loads the product again. The query is read in the effect,
@@ -68,13 +68,12 @@ export default function CourseDetails({ initialProduct }: { initialProduct?: Pro
       <div className={`${styles.documentSection} ${styles.container}`}>
         <DocumentStructureSection documentStructure={getCourseDetails(product).structure} />
         <div className={styles.reviewsCell}>
-          <ProductReview product={product} />
+          <LazyProductReview product={product} />
         </div>
       </div>
       <div className={`${styles.container} ${styles.relatedProductsSection}`}>
-        <VisibleOnScroll>
-          <RelatedProduct sku={product.sku} />
-        </VisibleOnScroll>
+        {/* Loaded when it is about to come into view; its place keeps the height until then */}
+        <LazyRelatedProduct sku={product.sku} />
       </div>
     </div>
   );
