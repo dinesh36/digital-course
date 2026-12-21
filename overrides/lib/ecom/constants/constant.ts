@@ -10,3 +10,4 @@ export const INCLUDE_PURCHASED_FLAG = true;
 export const CATEGORY_PRODUCTS_LIMIT = 8;
 export const ADD_TO_CART_ONCE_PER_PRODUCT = true;
 export const CHECKOUT_REQUIRES_LOGIN = true;
+export const IS_DIGITAL_STORE = true;
