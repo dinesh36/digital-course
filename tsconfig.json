@@ -40,7 +40,8 @@
     "node_modules",
     // The integration tests (Playwright compiles them itself); the app build does not need to check them
     "e2e",
-    "lib/ecom/e2e"
+    "lib/ecom/e2e",
+    "lib/ecom/playwright.config.ts"
   ],
   "include": [
     "**/*.ts",
