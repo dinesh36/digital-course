@@ -78,11 +78,11 @@ export function CartItem({ item, forceMobileView, image: imageOverride }: Props)
 
   const renderNameAndConfigOptions = () => (
     <div className={styles.details}>
-      <p className={styles.category}>{categoryBadgeText}</p>
       <div className={styles.nameRow}>
         <Link href={href}>{item.product.name}</Link>
         {!item.product.isInStock && <OutOfStockBadge className={styles.outOfStock} />}
       </div>
+      <p className={styles.category}>{categoryBadgeText}</p>
     </div>
   );
 

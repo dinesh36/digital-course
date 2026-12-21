@@ -117,6 +117,10 @@
           }
         }
 
+        .category {
+          font-size: var(--size-4);
+        }
+
         .nameRow {
           display: inline-flex;
           align-items: center;
@@ -196,7 +200,7 @@
 
       .details {
         .category {
-          font-size: var(--size-2);
+          font-size: calc(var(--size-2) + 2px);
           text-transform: uppercase;
           letter-spacing: 0.05em;
           color: var(--muted-text-color);
