@@ -36,6 +36,7 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example
+!.env.tenant
 !magento/magento-env/.env*
 !magento/load-balancer/.env*
 
