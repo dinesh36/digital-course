@@ -5,6 +5,7 @@ import { notFound, useParams } from 'next/navigation';
 import styles from './CourseDetails.module.scss';
 import { useAppDispatch, useAppSelector } from '@/ecom/store/hooks';
 import { getProductAttributesFromQuery } from '@/ecom/utils';
+import { trackPixelEvent } from '@/ecom/utils/meta-pixel';
 import { getCourseDetails } from '@/ecom/utils/product-utils/courseDetails';
 import { fetchProductByUrlKey } from '@/ecom/store/product/product-details-thunk';
 import { setProductData } from '@/ecom/store/product/product-details-slice';
@@ -43,6 +44,14 @@ export default function CourseDetails({ initialProduct }: { initialProduct?: Pro
       dispatch(fetchProductByUrlKey({ urlKey, urlAttributes: getProductAttributesFromQuery(attributes) }));
     }
   }, [urlKey, isUserLoggedIn]);
+
+  // Once for each course that is opened, with the variant it shows (`AddToCart` sends the variant too)
+  const viewedSku = product?.urlKey === urlKey ? product?.sku : undefined;
+  useEffect(() => {
+    if (!viewedSku) return;
+    const shown = product?.selectedVariant ?? product;
+    trackPixelEvent('ViewContent', { content_ids: [shown?.sku], content_name: product?.name, value: shown?.price });
+  }, [viewedSku]);
 
   if (apiState === ApiState.Loading && !product) {
     return <Loading message="Fetching product details..." minHeight="80vh" />;

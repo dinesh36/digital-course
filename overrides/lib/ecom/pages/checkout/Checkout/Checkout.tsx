@@ -9,6 +9,7 @@ import { useAppDispatch, useAppSelector } from '@/ecom/store/hooks';
 import { openAuthModal, setAuthWarningMessage, setAuthSuccessRedirectUrl } from '@/ecom/store/layout/layout-slice';
 import { CHECKOUT_AUTH_WARNING_MESSAGE, CHECKOUT_REQUIRES_LOGIN } from '@/ecom/constants';
 import { Loading } from '@/ui/components';
+import { cartPixelParams, trackPixelEvent } from '@/ecom/utils/meta-pixel';
 
 export function Checkout() {
   const router = useRouter();
@@ -26,6 +27,13 @@ export function Checkout() {
       dispatch(setAuthSuccessRedirectUrl('/checkout'));
     }
   }, [isSessionChecked, isUserLoggedIn]);
+
+  // Once for each visit, when the cart is there. A guest who is sent back to log in has not started a checkout.
+  const { cartItems, total } = useAppSelector((state) => state.cart);
+  const isStartingCheckout = cartItems.length > 0 && (!CHECKOUT_REQUIRES_LOGIN || (isSessionChecked && isUserLoggedIn));
+  useEffect(() => {
+    if (isStartingCheckout) trackPixelEvent('InitiateCheckout', cartPixelParams(cartItems, total));
+  }, [isStartingCheckout]);
 
   if (CHECKOUT_REQUIRES_LOGIN && (!isSessionChecked || !isUserLoggedIn)) {
     return <Loading />;
