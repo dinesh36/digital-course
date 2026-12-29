@@ -3,6 +3,8 @@ $breakpoint-tablet: 1024px;
 .previewWrap {
   width: 100%;
   max-width: calc(var(--size-10) * 10);
+  // The left column takes what is left: a long description must not squeeze the card
+  flex-shrink: 0;
 
   @media (max-width: $breakpoint-tablet) {
     max-width: 100%;
