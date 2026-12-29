@@ -15,7 +15,7 @@ export default function HomePage() {
         title="Featured Courses"
         subText="Hand-picked courses by industry experts to help you level up your skills."
       />
-      <CategoryProducts categoryUrlKey="trending" layout="responsive" />
+      <CategoryProducts categoryUrlKey="trending" layout="responsive" maxItems={9} />
     </div>
   );
 
