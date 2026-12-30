@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import parse from 'html-react-parser';
 import ProductListSidebar from '@/ecom/components/product/ProductList/ProductListSidebar/ProductListSidebar';
 import { DropDownIcon, FilterIcon } from '@/ui/icons';
-import { FILTER_GROUP_CATEGORIES_QUERY_PARAM, productListDropDownOptions, SORT_LABEL_ID } from '@/ecom/constants';
+import { FILTER_GROUP_CATEGORIES_QUERY_PARAM, productListDropDownOptions } from '@/ecom/constants';
 import { setProductSortBy } from '@/ecom/store/product/product-list-slice';
 import { parseFilteredCategories } from '@/ecom/utils';
 import { RootState } from '@/ecom/store';
@@ -20,6 +20,9 @@ import { Typography } from '@/ui/components';
 // `useSearchParams` leaves everything under the nearest `Suspense` to the browser in a built page. So the parts of the list
 // that read the URL's query are components of their own, inside a `Suspense`: the heading and the description stay in the
 // built HTML, and the courses (the grid) are loaded in the browser, never written into the HTML.
+
+// The id of the visible "Sort by:" of the course list, which names the sort select for screen readers (`aria-labelledby`)
+export const SORT_LABEL_ID = 'course-sort-label';
 
 // The category the list is filtered by: the one category in the query (`?filterCategories=`)
 function useActiveProductCategory(): ProductCategory | undefined {
