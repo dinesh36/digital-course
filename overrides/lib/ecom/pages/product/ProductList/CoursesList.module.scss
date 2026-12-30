@@ -191,3 +191,33 @@ $breakpoint-mobile: 640px;
     display: none;
   }
 }
+
+// The placeholder shown until the courses are loaded (`CourseListLayoutFallback`) has the columns of the list: the sidebar's
+// (as wide as the filters, `ProductListSidebar`; none from the tablet down, where the filters are a slider) and the list in the rest
+.productListLayout {
+  .sidebarPlaceholder {
+    width: calc(var(--size-1) * 64);
+
+    @include tablet {
+      width: 0;
+    }
+  }
+
+  .listPlaceholder {
+    grid-column: 2;
+    min-width: 0;
+  }
+}
+
+// Read by screen readers, not shown
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

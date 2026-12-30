@@ -5,14 +5,15 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useSearchParams } from 'next/navigation';
 import parse from 'html-react-parser';
 import ProductListSidebar from '@/ecom/components/product/ProductList/ProductListSidebar/ProductListSidebar';
-import { DropDownIcon, FilterIcon } from '@/ui/icons';
-import { FILTER_GROUP_CATEGORIES_QUERY_PARAM, productListDropDownOptions } from '@/ecom/constants';
+import { FILTER_GROUP_CATEGORIES_QUERY_PARAM } from '@/ecom/constants';
 import { setProductSortBy } from '@/ecom/store/product/product-list-slice';
 import { parseFilteredCategories } from '@/ecom/utils';
 import { RootState } from '@/ecom/store';
 import styles from './CoursesList.module.scss';
+import { CourseListLayoutFallback } from './CourseListLayoutFallback';
+import { CourseListToolbar } from './CourseListToolbar';
 import ProductGrid from '@/ecom/components/product/ProductGrid/ProductGrid';
-import { SortBy } from '@/ecom/types/product';
+import type { Product, SortBy } from '@/ecom/types/product';
 import type { ProductCategory } from '@/ecom/types/productCategory';
 import { Typography } from '@/ui/components';
 
@@ -56,58 +57,20 @@ function CourseListTitle() {
   return <CourseListTitleView category={category} />;
 }
 
-type CourseListLayoutProps = { isSliderOpen: boolean; setSliderOpen: (isOpen: boolean) => void };
+type CourseListLayoutProps = {
+  isSliderOpen: boolean;
+  setSliderOpen: (isOpen: boolean) => void;
+  initialProducts?: Product[];
+};
 
-function CourseListLayout({ isSliderOpen, setSliderOpen }: CourseListLayoutProps) {
+function CourseListLayout({ isSliderOpen, setSliderOpen, initialProducts }: CourseListLayoutProps) {
   const dispatch = useDispatch();
   const { sortBy } = useSelector((state: RootState) => state.productList);
   const activeProductCategory = useActiveProductCategory();
 
-  const handleSortChange = (value: string) => {
-    dispatch(setProductSortBy(value as SortBy));
+  const handleSortChange = (value: SortBy) => {
+    dispatch(setProductSortBy(value));
   };
-
-  const renderFilterButton = () => (
-    <button
-      type="button"
-      onClick={() => setSliderOpen(true)}
-      className={styles.filterButton}
-    >
-      <span className={styles.filterIconWrapper}>
-        <FilterIcon />
-      </span>
-      Filter
-    </button>
-  );
-
-  const renderDropDown = () => (
-    <div className={styles.sortDropdown}>
-      <select value={sortBy ?? ''} onChange={(e) => handleSortChange(e.target.value)}>
-        {productListDropDownOptions.map((option) => (
-          <option key={option.value} value={option.value}>{option.label}</option>
-        ))}
-      </select>
-      <span className={styles.chevron}><DropDownIcon className={styles.icon} /></span>
-    </div>
-  );
-
-  const renderToolBarLeft = () => (
-    <div className={styles.toolbarLeft}>{renderFilterButton()}</div>
-  );
-
-  const renderToolBarRight = () => (
-    <div className={styles.toolbarRight}>
-      <span className={styles.label}>Sort by:</span>
-      {renderDropDown()}
-    </div>
-  );
-
-  const renderToolbarAndSearch = () => (
-    <div className={styles.toolbar}>
-      {renderToolBarLeft()}
-      {renderToolBarRight()}
-    </div>
-  );
 
   return (
     <div className={styles.productListLayout}>
@@ -120,14 +83,17 @@ function CourseListLayout({ isSliderOpen, setSliderOpen }: CourseListLayoutProps
             className={styles.bannerImage}
           />
         )}
-        {renderToolbarAndSearch()}
-        <ProductGrid />
+        <CourseListToolbar sortBy={sortBy} onSortChange={handleSortChange} onFilterClick={() => setSliderOpen(true)} />
+        <h2 className={styles.visuallyHidden}>Courses</h2>
+        <ProductGrid initialProducts={initialProducts} />
       </div>
     </div>
   );
 }
 
-export default function CoursesList() {
+// `initialProducts`: the default list (first page), read when the site is built (the page), so the first courses and their
+// images are in the built HTML: the first image is the page's largest paint (LCP) on phones
+export default function CoursesList({ initialProducts }: { initialProducts?: Product[] }) {
   const [isSliderOpen, setSliderOpen] = React.useState(false);
 
   React.useEffect(() => {
@@ -139,11 +105,14 @@ export default function CoursesList() {
 
   return (
     <div>
+      {/* The title reads the URL's query (`useSearchParams`): without its own `Suspense`, the whole page (up to the layout's
+          `Suspense`) is left to the browser, the built HTML has no `<main>`, heading or list, and the footer jumps down when they
+          are drawn. The fallback is the default title, so the heading is in the built HTML */}
       <Suspense fallback={<CourseListTitleView />}>
         <CourseListTitle />
       </Suspense>
-      <Suspense fallback={null}>
-        <CourseListLayout isSliderOpen={isSliderOpen} setSliderOpen={setSliderOpen} />
+      <Suspense fallback={<CourseListLayoutFallback initialProducts={initialProducts} />}>
+        <CourseListLayout isSliderOpen={isSliderOpen} setSliderOpen={setSliderOpen} initialProducts={initialProducts} />
       </Suspense>
     </div>
   );
