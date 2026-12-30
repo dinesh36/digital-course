@@ -22,6 +22,8 @@ type ProductTileProps = {
     isSearchTile?: boolean;
     isDashboardTile?: boolean;
     onClick?: () => void;
+    // The tile is at the top of the list: its image is in the HTML and loaded first (it can be the page's largest paint)
+    priority?: boolean;
 };
 
 export default function ProductTile({
@@ -29,6 +31,7 @@ export default function ProductTile({
   isSearchTile,
   isDashboardTile,
   onClick,
+  priority = false,
 }: ProductTileProps) {
   const {
     name, thumbnailImage, categories: productCategories,
@@ -63,7 +66,12 @@ export default function ProductTile({
   const renderMedia = () => (
     <div className={styles.media}>
       <div className={styles.mediaInner}>
-        <ProductImage src={thumbnailImage?.url} alt={thumbnailImage?.alt || name} className={styles.image} />
+        <ProductImage
+          src={thumbnailImage?.url}
+          alt={thumbnailImage?.alt || name}
+          className={styles.image}
+          priority={priority}
+        />
       </div>
       {badgeCategory && (
         <span

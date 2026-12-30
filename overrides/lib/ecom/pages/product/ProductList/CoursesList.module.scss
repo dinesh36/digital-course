@@ -192,10 +192,21 @@ $breakpoint-mobile: 640px;
   }
 }
 
-// The space of the toolbar (filter button and sort) in the placeholder shown until the courses are loaded
-.toolbarPlaceholder {
-  height: var(--size-12);
-  margin-bottom: var(--size-6);
+// The placeholder shown until the courses are loaded (`CourseListLayoutFallback`) has the columns of the list: the sidebar's
+// (as wide as the filters, `ProductListSidebar`; none from the tablet down, where the filters are a slider) and the list in the rest
+.productListLayout {
+  .sidebarPlaceholder {
+    width: calc(var(--size-1) * 64);
+
+    @include tablet {
+      width: 0;
+    }
+  }
+
+  .listPlaceholder {
+    grid-column: 2;
+    min-width: 0;
+  }
 }
 
 // Read by screen readers, not shown

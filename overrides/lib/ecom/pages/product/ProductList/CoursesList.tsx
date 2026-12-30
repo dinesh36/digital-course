@@ -5,24 +5,21 @@ import { useSelector, useDispatch } from 'react-redux';
 import { useSearchParams } from 'next/navigation';
 import parse from 'html-react-parser';
 import ProductListSidebar from '@/ecom/components/product/ProductList/ProductListSidebar/ProductListSidebar';
-import { DropDownIcon, FilterIcon } from '@/ui/icons';
-import { FILTER_GROUP_CATEGORIES_QUERY_PARAM, productListDropDownOptions } from '@/ecom/constants';
+import { FILTER_GROUP_CATEGORIES_QUERY_PARAM } from '@/ecom/constants';
 import { setProductSortBy } from '@/ecom/store/product/product-list-slice';
 import { parseFilteredCategories } from '@/ecom/utils';
 import { RootState } from '@/ecom/store';
 import styles from './CoursesList.module.scss';
 import { CourseListLayoutFallback } from './CourseListLayoutFallback';
+import { CourseListToolbar } from './CourseListToolbar';
 import ProductGrid from '@/ecom/components/product/ProductGrid/ProductGrid';
-import { SortBy } from '@/ecom/types/product';
+import type { Product, SortBy } from '@/ecom/types/product';
 import type { ProductCategory } from '@/ecom/types/productCategory';
 import { Typography } from '@/ui/components';
 
 // `useSearchParams` leaves everything under the nearest `Suspense` to the browser in a built page. So the parts of the list
 // that read the URL's query are components of their own, inside a `Suspense`: the heading and the description stay in the
 // built HTML, and the courses (the grid) are loaded in the browser, never written into the HTML.
-
-// The id of the visible "Sort by:" of the course list, which names the sort select for screen readers (`aria-labelledby`)
-export const SORT_LABEL_ID = 'course-sort-label';
 
 // The category the list is filtered by: the one category in the query (`?filterCategories=`)
 function useActiveProductCategory(): ProductCategory | undefined {
@@ -60,59 +57,20 @@ function CourseListTitle() {
   return <CourseListTitleView category={category} />;
 }
 
-type CourseListLayoutProps = { isSliderOpen: boolean; setSliderOpen: (isOpen: boolean) => void };
+type CourseListLayoutProps = {
+  isSliderOpen: boolean;
+  setSliderOpen: (isOpen: boolean) => void;
+  initialProducts?: Product[];
+};
 
-function CourseListLayout({ isSliderOpen, setSliderOpen }: CourseListLayoutProps) {
+function CourseListLayout({ isSliderOpen, setSliderOpen, initialProducts }: CourseListLayoutProps) {
   const dispatch = useDispatch();
   const { sortBy } = useSelector((state: RootState) => state.productList);
   const activeProductCategory = useActiveProductCategory();
 
-  const handleSortChange = (value: string) => {
-    dispatch(setProductSortBy(value as SortBy));
+  const handleSortChange = (value: SortBy) => {
+    dispatch(setProductSortBy(value));
   };
-
-  const renderFilterButton = () => (
-    <button
-      type="button"
-      onClick={() => setSliderOpen(true)}
-      className={styles.filterButton}
-    >
-      <span className={styles.filterIconWrapper}>
-        <FilterIcon />
-      </span>
-      Filter
-    </button>
-  );
-
-  const renderDropDown = () => (
-    <div className={styles.sortDropdown}>
-      {/* Named by the visible "Sort by:" (Lighthouse Accessibility: "Select elements do not have associated label elements") */}
-      <select aria-labelledby={SORT_LABEL_ID} value={sortBy ?? ''} onChange={(e) => handleSortChange(e.target.value)}>
-        {productListDropDownOptions.map((option) => (
-          <option key={option.value} value={option.value}>{option.label}</option>
-        ))}
-      </select>
-      <span className={styles.chevron}><DropDownIcon className={styles.icon} /></span>
-    </div>
-  );
-
-  const renderToolBarLeft = () => (
-    <div className={styles.toolbarLeft}>{renderFilterButton()}</div>
-  );
-
-  const renderToolBarRight = () => (
-    <div className={styles.toolbarRight}>
-      <span id={SORT_LABEL_ID} className={styles.label}>Sort by:</span>
-      {renderDropDown()}
-    </div>
-  );
-
-  const renderToolbarAndSearch = () => (
-    <div className={styles.toolbar}>
-      {renderToolBarLeft()}
-      {renderToolBarRight()}
-    </div>
-  );
 
   return (
     <div className={styles.productListLayout}>
@@ -125,15 +83,17 @@ function CourseListLayout({ isSliderOpen, setSliderOpen }: CourseListLayoutProps
             className={styles.bannerImage}
           />
         )}
-        {renderToolbarAndSearch()}
+        <CourseListToolbar sortBy={sortBy} onSortChange={handleSortChange} onFilterClick={() => setSliderOpen(true)} />
         <h2 className={styles.visuallyHidden}>Courses</h2>
-        <ProductGrid />
+        <ProductGrid initialProducts={initialProducts} />
       </div>
     </div>
   );
 }
 
-export default function CoursesList() {
+// `initialProducts`: the default list (first page), read when the site is built (the page), so the first courses and their
+// images are in the built HTML: the first image is the page's largest paint (LCP) on phones
+export default function CoursesList({ initialProducts }: { initialProducts?: Product[] }) {
   const [isSliderOpen, setSliderOpen] = React.useState(false);
 
   React.useEffect(() => {
@@ -151,8 +111,8 @@ export default function CoursesList() {
       <Suspense fallback={<CourseListTitleView />}>
         <CourseListTitle />
       </Suspense>
-      <Suspense fallback={<CourseListLayoutFallback />}>
-        <CourseListLayout isSliderOpen={isSliderOpen} setSliderOpen={setSliderOpen} />
+      <Suspense fallback={<CourseListLayoutFallback initialProducts={initialProducts} />}>
+        <CourseListLayout isSliderOpen={isSliderOpen} setSliderOpen={setSliderOpen} initialProducts={initialProducts} />
       </Suspense>
     </div>
   );
