@@ -12,7 +12,9 @@ export default async function NotFound() {
   return (
     <StaticLayoutContainer>
       <StaticPageSeo seoData={seoData} />
-      <NotFoundPage />
+      <main>
+        <NotFoundPage />
+      </main>
     </StaticLayoutContainer>
   );
 }
