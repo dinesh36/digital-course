@@ -142,6 +142,9 @@ export default function CoursesList() {
 
   return (
     <div>
+      {/* The title reads the URL's query (`useSearchParams`): without its own `Suspense`, the whole page (up to the layout's
+          `Suspense`) is left to the browser, the built HTML has no `<main>`, heading or list, and the footer jumps down when they
+          are drawn. The fallback is the default title, so the heading is in the built HTML */}
       <Suspense fallback={<CourseListTitleView />}>
         <CourseListTitle />
       </Suspense>
