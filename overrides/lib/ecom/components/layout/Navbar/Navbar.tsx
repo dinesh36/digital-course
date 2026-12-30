@@ -77,7 +77,7 @@ export function Navbar({ checkSession = false }: { checkSession?: boolean }) {
 
   const renderLogo = () => (
     <Link href="/" className={styles.logoLink} data-testid="link-home">
-      <img src="/assets/images/digitalcourseio-logo.png" alt="Logo" className={styles.logoImage} />
+      <img src="/assets/images/digitalcourseio-logo.webp" alt="Logo" width={192} height={36} className={styles.logoImage} />
     </Link>
   );
 

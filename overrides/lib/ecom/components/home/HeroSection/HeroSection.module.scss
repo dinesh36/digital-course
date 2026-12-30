@@ -187,6 +187,12 @@ $breakpoint-tablet: 1024px;
         box-shadow: 0 var(--size-5) var(--size-12) rgba(91, 43, 238, 0.1);
         aspect-ratio: 4 / 5;
 
+        picture {
+          display: block;
+          width: 100%;
+          height: 100%;
+        }
+
         img {
           width: 100%;
           height: 100%;
@@ -303,24 +309,24 @@ $breakpoint-tablet: 1024px;
     }
   }
 
+  // Only moves, never hides: content at opacity 0 does not count as painted, and the hero is the page's
+  // Largest Contentful Paint (LCP), so a fade-in would delay it by the length of the animation
   @keyframes fadeIn {
     from {
-      opacity: 0;
       transform: translateY(var(--size-4));
     }
     to {
-      opacity: 1;
       transform: translateY(0);
     }
   }
 
+  // Only moves, never hides: content at opacity 0 does not count as painted, and the hero is the page's
+  // Largest Contentful Paint (LCP), so a fade-in would delay it by the length of the animation
   @keyframes slideUp {
     from {
-      opacity: 0;
       transform: translateY(var(--size-6));
     }
     to {
-      opacity: 1;
       transform: translateY(0);
     }
   }
