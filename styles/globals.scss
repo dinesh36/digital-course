@@ -43,8 +43,61 @@
   font-display: swap;
 }
 
+// Arial resized to the metrics of each font (computed from the WOFF2 files the way `next/font` does: the bold weights from
+// the SemiBold and Bold files against Arial Bold), shown until the font is loaded: the text keeps its size and its line breaks when
+// the font swaps in, so the page does not move (layout shift)
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial');
+  font-weight: 100 500;
+  ascent-override: 98.16%;
+  descent-override: 20.99%;
+  line-gap-override: 0%;
+  size-adjust: 105.75%;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 900;
+  ascent-override: 103.78%;
+  descent-override: 22.19%;
+  line-gap-override: 0%;
+  size-adjust: 100.02%;
+}
+
+@font-face {
+  font-family: 'Outfit Fallback';
+  src: local('Arial');
+  font-weight: 100 500;
+  ascent-override: 99.94%;
+  descent-override: 25.98%;
+  line-gap-override: 0%;
+  size-adjust: 100.06%;
+}
+
+@font-face {
+  font-family: 'Outfit Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600;
+  ascent-override: 105.99%;
+  descent-override: 27.56%;
+  line-gap-override: 0%;
+  size-adjust: 94.35%;
+}
+
+@font-face {
+  font-family: 'Outfit Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 700 900;
+  ascent-override: 104.21%;
+  descent-override: 27.1%;
+  line-gap-override: 0%;
+  size-adjust: 95.96%;
+}
+
 body {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', sans-serif;
   background: var(--background-white-color);
   color: var(--body-text-color);
   -webkit-font-smoothing: antialiased;
