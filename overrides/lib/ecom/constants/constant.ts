@@ -12,3 +12,5 @@ export const ADD_TO_CART_ONCE_PER_PRODUCT = true;
 export const CHECKOUT_REQUIRES_LOGIN = true;
 export const IS_DIGITAL_STORE = true;
 export const CART_RECOMMENDATIONS_CATEGORY = 'trending';
+// The id of the visible "Sort by:" of the course list, which names the sort select for screen readers (`aria-labelledby`)
+export const SORT_LABEL_ID = 'course-sort-label';

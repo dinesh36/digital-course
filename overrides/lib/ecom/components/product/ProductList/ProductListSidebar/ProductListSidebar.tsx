@@ -50,7 +50,7 @@ export default function ProductListSidebar({ isSliderOpen, setSliderOpen }: {
 
   const renderHeader = () => (
     <div className={styles.header}>
-      <Typography variant="h3" component="h3" className={styles.title}>
+      <Typography variant="h3" component="h2" className={styles.title}>
         <FilterIcon width={16} height={16} />
         <span>Filters</span>
       </Typography>

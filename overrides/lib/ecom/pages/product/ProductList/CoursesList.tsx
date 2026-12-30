@@ -6,11 +6,12 @@ import { useSearchParams } from 'next/navigation';
 import parse from 'html-react-parser';
 import ProductListSidebar from '@/ecom/components/product/ProductList/ProductListSidebar/ProductListSidebar';
 import { DropDownIcon, FilterIcon } from '@/ui/icons';
-import { FILTER_GROUP_CATEGORIES_QUERY_PARAM, productListDropDownOptions } from '@/ecom/constants';
+import { FILTER_GROUP_CATEGORIES_QUERY_PARAM, productListDropDownOptions, SORT_LABEL_ID } from '@/ecom/constants';
 import { setProductSortBy } from '@/ecom/store/product/product-list-slice';
 import { parseFilteredCategories } from '@/ecom/utils';
 import { RootState } from '@/ecom/store';
 import styles from './CoursesList.module.scss';
+import { CourseListLayoutFallback } from './CourseListLayoutFallback';
 import ProductGrid from '@/ecom/components/product/ProductGrid/ProductGrid';
 import { SortBy } from '@/ecom/types/product';
 import type { ProductCategory } from '@/ecom/types/productCategory';
@@ -82,7 +83,8 @@ function CourseListLayout({ isSliderOpen, setSliderOpen }: CourseListLayoutProps
 
   const renderDropDown = () => (
     <div className={styles.sortDropdown}>
-      <select value={sortBy ?? ''} onChange={(e) => handleSortChange(e.target.value)}>
+      {/* Named by the visible "Sort by:" (Lighthouse Accessibility: "Select elements do not have associated label elements") */}
+      <select aria-labelledby={SORT_LABEL_ID} value={sortBy ?? ''} onChange={(e) => handleSortChange(e.target.value)}>
         {productListDropDownOptions.map((option) => (
           <option key={option.value} value={option.value}>{option.label}</option>
         ))}
@@ -97,7 +99,7 @@ function CourseListLayout({ isSliderOpen, setSliderOpen }: CourseListLayoutProps
 
   const renderToolBarRight = () => (
     <div className={styles.toolbarRight}>
-      <span className={styles.label}>Sort by:</span>
+      <span id={SORT_LABEL_ID} className={styles.label}>Sort by:</span>
       {renderDropDown()}
     </div>
   );
@@ -121,6 +123,7 @@ function CourseListLayout({ isSliderOpen, setSliderOpen }: CourseListLayoutProps
           />
         )}
         {renderToolbarAndSearch()}
+        <h2 className={styles.visuallyHidden}>Courses</h2>
         <ProductGrid />
       </div>
     </div>
@@ -142,7 +145,7 @@ export default function CoursesList() {
       <Suspense fallback={<CourseListTitleView />}>
         <CourseListTitle />
       </Suspense>
-      <Suspense fallback={null}>
+      <Suspense fallback={<CourseListLayoutFallback />}>
         <CourseListLayout isSliderOpen={isSliderOpen} setSliderOpen={setSliderOpen} />
       </Suspense>
     </div>
