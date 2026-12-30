@@ -50,17 +50,9 @@ export default function TestimonialsSection() {
       <Quote className={styles.quoteIcon} />
 
       <div className={styles.authorRow}>
-        <img
-          src={item.image}
-          alt={item.name}
-          width={48}
-          height={48}
-          loading="lazy"
-          decoding="async"
-          className={styles.authorAvatar}
-        />
+        <img src={item.image} alt={item.name} className={styles.authorAvatar} />
         <div>
-          <h3 className={styles.name}>{item.name}</h3>
+          <h4 className={styles.name}>{item.name}</h4>
           <p className={styles.role}>{item.role}</p>
         </div>
       </div>

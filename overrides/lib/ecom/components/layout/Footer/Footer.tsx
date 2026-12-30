@@ -62,7 +62,7 @@ export function Footer() {
 
   const renderLogo = () => (
     <Link href="/" className={styles.logo}>
-      <img src="/assets/images/digitalcourseio-logo.webp" alt="Logo" width={192} height={36} className={styles.logoImage} />
+      <img src="/assets/images/digitalcourseio-logo.png" alt="Logo" className={styles.logoImage} />
     </Link>
   );
 
@@ -78,7 +78,7 @@ export function Footer() {
 
   const renderCategoryColumns = () => footerMenu.map((category) => (
     <div key={category.title}>
-      <h3 className={styles.sectionHeading}>{category.title}</h3>
+      <h4 className={styles.sectionHeading}>{category.title}</h4>
 
       <ul>
         {category.children?.map((child) => (
@@ -94,7 +94,7 @@ export function Footer() {
 
   const renderSubscribe = () => (
     <div>
-      <h3 className={styles.sectionHeading}>Subscribe to Newsletter</h3>
+      <h4 className={styles.sectionHeading}>Subscribe to Newsletter</h4>
       <p className={styles.subscribeText}>
         Get the latest news and updates on courses.
       </p>

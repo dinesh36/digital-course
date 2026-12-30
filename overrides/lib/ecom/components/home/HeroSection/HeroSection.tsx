@@ -52,14 +52,7 @@ function HeroSection() {
       <div className={styles.avatarGroup}>
         {[1, 2, 3, 4].map((id) => (
           <div key={id} className={styles.avatarItem}>
-            <img
-              src={`https://i.pravatar.cc/100?u=${id}`}
-              alt={`Student ${id}`}
-              width={32}
-              height={32}
-              loading="lazy"
-              decoding="async"
-            />
+            <img src={`https://i.pravatar.cc/100?u=${id}`} alt={`Student ${id}`} />
           </div>
         ))}
       </div>
@@ -99,18 +92,7 @@ function HeroSection() {
     <div className={styles.heroImage}>
       <div className={styles.gradientFrame} />
       <div className={styles.imageWrapper}>
-        {/* The largest paint of the page (LCP): loaded first, never lazily, and a smaller copy for phones and tablets */}
-        <picture>
-          <source media="(max-width: 1024px)" srcSet="/assets/images/courses/hero-bg-800.webp" type="image/webp" />
-          <img
-            src="/assets/images/courses/hero-bg.webp"
-            alt="Abstract learning and growth concept"
-            width={1408}
-            height={768}
-            fetchPriority="high"
-            decoding="async"
-          />
-        </picture>
+        <img src="/assets/images/courses/hero-bg.webp" alt="Abstract learning and growth concept" />
         {renderTopRatedCard()}
         {renderActiveLearnersCard()}
       </div>
