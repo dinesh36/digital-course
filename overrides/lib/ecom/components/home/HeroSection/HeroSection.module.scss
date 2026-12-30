@@ -162,6 +162,10 @@ $breakpoint-tablet: 1024px;
 
     .heroImage {
       position: relative;
+      // A width of its own: sized by its content, the box had no width until the image was downloaded (the image is
+      // `width: 100%`), so no height from the aspect-ratio either, and it grew to 640px tall after the first paint and
+      // pushed the page down (layout shift, CLS 0.34 on desktop)
+      width: 100%;
       max-width: calc(var(--size-16) * 8);
       margin-left: auto;
       animation: slideUp 0.8s ease;
