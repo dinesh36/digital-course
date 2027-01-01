@@ -8,11 +8,10 @@ import { useIsMobile } from '@/ecom/utils/hook/useResponsive';
 import type { CartItem as CartItemType } from '@/ecom/types/cart';
 import { Button, Image } from '@/ui/components';
 import { removeCartItemThunk } from '@/ecom/store/cart/cart-thunk';
-import { useAppDispatch, useAppSelector } from '@/ecom/store/hooks';
+import { useAppDispatch } from '@/ecom/store/hooks';
 import { ProductPrice } from '@/ecom/components/product';
 import { TrashIcon } from '@/ui/icons';
 import OutOfStockBadge from '@/ecom/components/product/OutOfStockBadge/OutOfStockBadge';
-import { findCategoryChildrenByName } from '@/ecom/utils/categoryUtils';
 import { getProductPath } from '@/ecom/utils/pathUtils';
 import type { ProductImage } from '@/ecom/types/product';
 
@@ -32,29 +31,8 @@ export function CartItem({ item, forceMobileView, image: imageOverride }: Props)
   const isCompactView = isMobile || forceMobileView;
   const href = getProductPath(item.product.urlKey);
   const image = imageOverride ?? getProductImage(item);
-  const categories = item.product.categories || [];
-  const allCategories = useAppSelector((state) => state.layout.categories);
-
-  const coursesGroupChildren = React.useMemo(
-    () => findCategoryChildrenByName(allCategories.data, 'Courses Group') ?? [],
-    [allCategories.data],
-  );
-
-  const categoryBadgeText = React.useMemo(() => {
-    if (!categories?.length) return '';
-
-    const idSet = new Set(coursesGroupChildren.map((c) => c.id));
-    const nameSet = new Set(coursesGroupChildren.map((c) => c.name?.toLowerCase()));
-
-    const result = categories
-      .filter(
-        (c: { id: string; name: string; }) => c
-                    && ((c.id && idSet.has(c.id)) || nameSet.has(c.name?.toLowerCase())),
-      )
-      .map((c) => c.name);
-
-    return (result.length ? result : categories.map((c) => c.name)).join(', ');
-  }, [categories, coursesGroupChildren]);
+  // The product's first category is the course's subject (Finance...); the level and "Trending" are listed after it
+  const categoryBadgeText = item.product.categories?.[0]?.name ?? '';
 
   const renderImage = () => (
     <div className={styles.imageWrapper}>
