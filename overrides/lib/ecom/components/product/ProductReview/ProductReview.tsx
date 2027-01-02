@@ -10,17 +10,35 @@ import StarredChatIcon from '@/ui/icons/StarredChatIcon';
 
 export interface ProductReviewProps {
   product: Product;
+  // The current rating is not here yet: disabled stars, and no number of reviews
+  isLiveProductLoading?: boolean;
   showForm?: boolean;
   onToggleForm?: () => void;
   // The rating and number of reviews changed (a review was added): the page shows them too
   onSummaryChange?: (summary: { averageRating: number, totalReviews: number }) => void;
 }
 
+function ProductReviewLoading() {
+  return (
+    <div className={styles.reviewSection} aria-busy="true" style={{ scrollMarginTop: '88px' }}>
+      <div className={styles.reviewCard}>
+        <StarredChatIcon />
+        <Typography variant="h2" component="h2" className={styles.reviewTitle}>Reviews & Ratings</Typography>
+        <ProductStarRating disabled size={32} className={styles.loadingStars} />
+        <Button variant="outlined" disabled className={styles.writeReviewButton}>
+          <span><EditIcon /></span>
+          Write a Review
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function ProductReview({
+function LoadedProductReview({
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   product, showForm, onToggleForm, onSummaryChange,
-}: ProductReviewProps) {
+}: Omit<ProductReviewProps, 'isLiveProductLoading'>) {
   const [showReviewForm, setShowReviewForm] = useState(false);
 
   // The rating and the number of reviews of the product; they change when a review is added.
@@ -156,4 +174,11 @@ export function ProductReview({
       {totalReviews ? renderReviewList() : renderReviewCart()}
     </div>
   );
+}
+
+// The rating comes with the product the API answers with. The block that shows it is made then, so it starts from that rating
+// and never from the one of the build.
+export function ProductReview({ isLiveProductLoading, ...props }: ProductReviewProps) {
+  // eslint-disable-next-line react/jsx-props-no-spreading
+  return isLiveProductLoading ? <ProductReviewLoading /> : <LoadedProductReview {...props} />;
 }
