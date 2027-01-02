@@ -48,6 +48,10 @@ $breakpoint-tablet: 1024px;
         grid-row: 2;
         display: flex;
         flex-direction: column;
+        // The reviews do not make the row taller: the card is as high as the accordion beside it, and scrolls inside
+        contain: size;
+        // For a short accordion (all its parts closed)
+        min-height: 24rem;
       }
     }
 

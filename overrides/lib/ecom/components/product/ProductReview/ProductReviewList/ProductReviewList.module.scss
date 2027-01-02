@@ -8,6 +8,12 @@
     max-height: calc(var(--size-8) * 10);
     overflow-y: auto;
 
+    // Beside the accordion the whole card scrolls, so the list has no scroll of its own
+    @media (min-width: calc(#{$breakpoint-tablet} + 1px)) {
+      max-height: none;
+      overflow-y: visible;
+    }
+
     .card {
       border-radius: var(--size-2);
       box-shadow: 1px 1px 5px #eaeaea;

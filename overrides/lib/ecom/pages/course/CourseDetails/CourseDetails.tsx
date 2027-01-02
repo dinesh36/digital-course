@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { notFound, useParams } from 'next/navigation';
 import styles from './CourseDetails.module.scss';
 import { useAppDispatch, useAppSelector } from '@/ecom/store/hooks';
@@ -19,9 +19,10 @@ import DocumentStructureSection from '@/ecom/components/course/DocumentStructure
 import { LazyRelatedProduct } from '@/ecom/components/product/RelatedProduct/LazyRelatedProduct';
 import { LazyProductReview } from '@/ecom/components/product/ProductReview/LazyProductReview';
 
-// `initialProduct` is the product the page was built with (`next build`): it is in the HTML. The customer's own data
-// (`isPurchased`) is not in it, so a signed-in customer's browser loads the product again. The query is read in the effect,
-// not with `useSearchParams`, which would leave the whole page to the browser in a built page.
+// `initialProduct` is the product the page was built with (`next build`): it is in the HTML and shown at once. The browser
+// always loads it again from the API, so the price and the rating are the current ones (and `isPurchased` is the signed-in
+// customer's). The query is read in the effect, not with `useSearchParams`, which would leave the whole page to the browser
+// in a built page.
 export default function CourseDetails({ initialProduct }: { initialProduct?: Product }) {
   const params = useParams();
   const rawUrlKey = params?.['courses-urlKey'];
@@ -30,20 +31,37 @@ export default function CourseDetails({ initialProduct }: { initialProduct?: Pro
   const dispatch = useAppDispatch();
   const storeProduct = useAppSelector((s) => s.productDetails.data);
   const isUserLoggedIn = useAppSelector((s) => s.auth.isUserLoggedIn);
+  const isSessionChecked = useAppSelector((s) => s.auth.isSessionChecked);
   const product = storeProduct?.urlKey === urlKey ? storeProduct : (initialProduct ?? storeProduct);
+  // Until the API answers for this product, the page shows the built one, whose rating (and price, stock) may be old
+  const [isLiveProductLoading, setIsLiveProductLoading] = useState(true);
   const apiState = useAppSelector((s) => s.productDetails.apiState);
 
+  // Another product opened in the same page is loading again. Not a sign in: that would close the reviews and lose what was
+  // typed in the form
   useEffect(() => {
-    if (!urlKey) return;
+    setIsLiveProductLoading(true);
+  }, [urlKey]);
+
+  useEffect(() => {
+    if (!urlKey) return undefined;
     if (initialProduct && storeProduct?.urlKey !== urlKey) {
       dispatch(setProductData(initialProduct));
     }
-    // A page without a built product loads it; a built one is loaded again for a signed-in customer (`isPurchased`)
-    if (initialProduct ? isUserLoggedIn : urlKey !== storeProduct?.urlKey) {
-      const attributes = new URLSearchParams(window.location.search).get('attributes') || '';
-      dispatch(fetchProductByUrlKey({ urlKey, urlAttributes: getProductAttributesFromQuery(attributes) }));
-    }
-  }, [urlKey, isUserLoggedIn]);
+    // It waits for the session check: before it a signed-in customer looks like a guest, and the product would be loaded twice
+    if (!isSessionChecked) return undefined;
+    // An answer that comes after another load has started (another product, a sign in) does not count
+    let isCurrent = true;
+    const attributes = new URLSearchParams(window.location.search).get('attributes') || '';
+    dispatch(fetchProductByUrlKey({ urlKey, urlAttributes: getProductAttributesFromQuery(attributes) }))
+      .then(({ payload }) => {
+        if (!isCurrent) return;
+        setIsLiveProductLoading(!payload);
+        // Without an answer the built product stays on the page (the failed call clears it)
+        if (!payload && initialProduct) dispatch(setProductData(initialProduct));
+      });
+    return () => { isCurrent = false; };
+  }, [urlKey, isUserLoggedIn, isSessionChecked]);
 
   // Once for each course that is opened, with the variant it shows (`AddToCart` sends the variant too)
   const viewedSku = product?.urlKey === urlKey ? product?.sku : undefined;
@@ -77,7 +95,7 @@ export default function CourseDetails({ initialProduct }: { initialProduct?: Pro
       <div className={`${styles.documentSection} ${styles.container}`}>
         <DocumentStructureSection documentStructure={getCourseDetails(product).structure} />
         <div className={styles.reviewsCell}>
-          <LazyProductReview product={product} />
+          <LazyProductReview product={product} isLiveProductLoading={isLiveProductLoading} />
         </div>
       </div>
       <div className={`${styles.container} ${styles.relatedProductsSection}`}>
