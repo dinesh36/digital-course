@@ -12,8 +12,7 @@ import { AddToCartButton } from '@/ecom/components/product/AddToCartButton/AddTo
 import { Button, Typography } from '@/ui/components';
 import { getDisplayPrice } from '@/ecom/utils';
 import { useProductDownload } from '@/ecom/components/product/useProductDownload';
-import { findCategoryChildrenByName, getCategoryLink } from '@/ecom/utils/categoryUtils';
-import { useAppSelector } from '@/ecom/store/hooks';
+import { getCategoryLink } from '@/ecom/utils/categoryUtils';
 import { getProductPath } from '@/ecom/utils/pathUtils';
 import { getCourseDetails } from '@/ecom/utils/product-utils/courseDetails';
 
@@ -34,30 +33,21 @@ export default function ProductTile({
     name, thumbnailImage, categories: productCategories,
   } = product;
   const { author: documentAuthorName } = getCourseDetails(product);
-  const allCategories = useAppSelector((state) => state.layout.categories);
   const { isDownloading, downloadProduct } = useProductDownload(product);
   const { isWishlisted } = useWishlist(product);
 
   const getOrderAmount = (amount: number, currency?: string) => (
     currency ? getDisplayPrice(amount, currency) : getDisplayPrice(amount)
   );
-  const coursesGroupChildren = React.useMemo(
-    () => findCategoryChildrenByName(allCategories.data, 'Courses Group') ?? [],
-    [allCategories.data],
-  );
-
   const router = useRouter();
-  const badgeCategory = React.useMemo(() => {
-    const courseCategories = findCategoryChildrenByName(allCategories.data, 'Courses Group') ?? [];
-    return courseCategories.find((cat) => productCategories?.find((pc) => pc.id === cat.id));
-  }, [productCategories, coursesGroupChildren]);
-  const categoryBadgeText = badgeCategory?.name || '';
+  // The product's first category is the course's subject (Finance...); the level and "Trending" are listed after it
+  const badgeCategory = productCategories?.[0];
 
   // The tile is itself a link, so the badge is not an anchor: it opens the category's course list instead of the course
   const openBadgeCategory = (e: React.SyntheticEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (badgeCategory) router.push(getCategoryLink(badgeCategory.urlKey));
+    if (badgeCategory?.urlKey) router.push(getCategoryLink(badgeCategory.urlKey));
   };
 
   const renderMedia = () => (
@@ -73,7 +63,7 @@ export default function ProductTile({
           onClick={openBadgeCategory}
           onKeyDown={(e) => e.key === 'Enter' && openBadgeCategory(e)}
         >
-          {categoryBadgeText}
+          {badgeCategory.name}
         </span>
       )}
     </div>

@@ -15,6 +15,7 @@ import ProductGrid from '@/ecom/components/product/ProductGrid/ProductGrid';
 import { SortBy } from '@/ecom/types/product';
 import type { ProductCategory } from '@/ecom/types/productCategory';
 import { Typography } from '@/ui/components';
+import { useCategories } from '@/ecom/components/categories/useCategories';
 
 // `useSearchParams` leaves everything under the nearest `Suspense` to the browser in a built page. So the parts of the list
 // that read the URL's query are components of their own, inside a `Suspense`: the heading and the description stay in the
@@ -23,7 +24,7 @@ import { Typography } from '@/ui/components';
 // The category the list is filtered by: the one category in the query (`?filterCategories=`)
 function useActiveProductCategory(): ProductCategory | undefined {
   const searchParams = useSearchParams();
-  const allCategories = useSelector((state: RootState) => state.layout.categories.allCategories);
+  const { allCategories } = useCategories();
 
   return React.useMemo(() => {
     const filtered = parseFilteredCategories(searchParams?.get(FILTER_GROUP_CATEGORIES_QUERY_PARAM));

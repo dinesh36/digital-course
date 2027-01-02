@@ -14,10 +14,10 @@ import { useRouter } from 'next/navigation';
 import styles from './OurCollection.module.scss';
 import { Button, Typography } from '@/ui/components';
 import { Link } from '@/ecom/components/layout';
-import { useAppSelector } from '@/ecom/store/hooks';
 import { findCategoryChildrenByName, getCategoryLink } from '@/ecom/utils/categoryUtils';
 import { getProductListPath } from '@/ecom/utils/pathUtils';
 import type { ProductCategory } from '@/ecom/types/productCategory';
+import { useCategories } from '@/ecom/components/categories/useCategories';
 
 // The home page shows the first categories of the course group, in the backend's order (the same as the filter and the footer).
 const COURSES_GROUP = 'Courses Group';
@@ -33,7 +33,7 @@ const ICONS_BY_URL_KEY: Record<string, React.ElementType> = {
 
 function OurCollection() {
   const router = useRouter();
-  const allCategories = useAppSelector((state) => state.layout.categories.data);
+  const { data: allCategories } = useCategories();
   const categories = React.useMemo(
     () => findCategoryChildrenByName(allCategories, COURSES_GROUP).slice(0, TOP_CATEGORIES_COUNT),
     [allCategories],
